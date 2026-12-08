@@ -7,7 +7,7 @@
     xmlns:views="clr-namespace:ReadingTracker.Views">
 
     <ShellContent
-        Title="Discover Books"
+        Title="Discover new Books or  rediscover old favorites"
         ContentTemplate="{DataTemplate views:SearchPage}"
         Route="SearchPage" />
 
