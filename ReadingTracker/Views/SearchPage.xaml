@@ -78,6 +78,17 @@
                                         FontSize="12"
                                         TextColor="Gray" />
 
+
+                                    <Button
+                                       Text="Add to My Library"
+                                       Clicked="OnAddBookClicked"
+                                       CommandParameter="{Binding .}"
+                                       BackgroundColor="#2563EB"
+                                       TextColor="White"
+                                       CornerRadius="8"
+                                       HorizontalOptions="Start" />
+
+
                                 </VerticalStackLayout>
                             </Grid>
                         </Border>
