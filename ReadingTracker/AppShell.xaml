@@ -6,10 +6,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:ReadingTracker.Views">
 
-    <ShellContent
-        Title="Discover new Books or  rediscover old favorites"
-        ContentTemplate="{DataTemplate views:SearchPage}"
-        Route="SearchPage" />
+    <TabBar>
+
+        <!-- Tab for searching Open Library -->
+        <ShellContent
+            Title="Discover"
+            ContentTemplate="{DataTemplate views:SearchPage}"
+            Route="SearchPage" />
+
+        <!-- Tab for viewing the personal library -->
+        <ShellContent
+            Title="My Library"
+            ContentTemplate="{DataTemplate views:LibraryPage}"
+            Route="LibraryPage" />
+
+    </TabBar>
 
 </Shell>
+
 

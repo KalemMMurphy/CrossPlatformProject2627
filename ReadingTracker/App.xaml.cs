@@ -1,4 +1,5 @@
-﻿using ReadingTracker.Models;
+﻿
+using ReadingTracker.Models;
 using ReadingTracker.Services;
 
 namespace ReadingTracker;
@@ -22,13 +23,31 @@ public partial class App : Application
     // Creates the main application window.
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        // Load saved application data before displaying the main window.
-        CurrentData = _fileStorageService.LoadDataAsync()
-            .GetAwaiter()
-            .GetResult();
+        // Display a temporary loading screen while data is loaded.
+        var window = new Window(new ContentPage
+        {
+            Content = new ActivityIndicator
+            {
+                IsRunning = true,
+                VerticalOptions = LayoutOptions.Center,
+                HorizontalOptions = LayoutOptions.Center
+            }
+        });
 
-        // Display the main application shell.
-        return new Window(new AppShell());
+        // Load saved data asynchronously without blocking the UI.
+        _ = LoadDataAndShowAppAsync(window);
+
+        return window;
+    }
+
+    // Loads saved data and then displays the main application.
+    private async Task LoadDataAndShowAppAsync(Window window)
+    {
+        // Load the user's saved data from the JSON file.
+        CurrentData = await _fileStorageService.LoadDataAsync();
+
+        // Display the main application shell once loading is complete.
+        window.Page = new AppShell();
     }
 
     // Saves the current application data to the JSON file.
@@ -40,5 +59,4 @@ public partial class App : Application
         // Save the current application data.
         await storageService.SaveDataAsync(CurrentData);
     }
-
 }
