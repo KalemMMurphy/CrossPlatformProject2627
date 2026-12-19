@@ -144,12 +144,46 @@
                                     BackgroundColor="#DDDDDD"
                                     HeightRequest="10" />
 
+
                                 <!-- Displays the current page -->
                                 <Label
                                     Text="{Binding CurrentPage, StringFormat='Pages read: {0}'}"
                                     FontSize="13"
                                     TextColor="Gray" />
 
+                                <!-- User's personal book rating -->
+                                <Label
+                                    Text="My Rating (out of 5)"
+                                    FontAttributes="Bold"
+                                    FontSize="13" />
+
+                                <!-- Allows the user to enter a rating -->
+                                <Entry
+                                    Placeholder="Enter a rating from 1 to 5"
+                                    Keyboard="Numeric"
+                                    Text="{Binding Rating, Mode=TwoWay}" />
+
+                                <!-- User's personal review -->
+                                <Label
+                                    Text="My Review"
+                                    FontAttributes="Bold"
+                                    FontSize="13" />
+
+                                <!-- Allows the user to write a review -->
+                                <Editor
+                                    Placeholder="Write your thoughts about this book..."
+                                    Text="{Binding Review, Mode=TwoWay}"
+                                    AutoSize="TextChanges"
+                                    HeightRequest="100" />
+
+                                <!-- Save rating and review -->
+                                <Button
+                                    Text="Save Rating and Review"
+                                    Clicked="OnSaveReviewClicked"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="8" />
                             </VerticalStackLayout>
 
                         </Grid>
@@ -164,3 +198,4 @@
     </Grid>
 
 </ContentPage>
+    

@@ -75,8 +75,8 @@ public partial class LibraryPage : ContentPage
             }
 
             await App.SaveCurrentDataAsync();
-            
-            
+
+
             // Refresh the library so calculated progress bindings update.
             LibraryBookCollection.ItemsSource = null;
             LibraryBookCollection.ItemsSource = App.CurrentData.Library;
@@ -87,5 +87,46 @@ public partial class LibraryPage : ContentPage
                 "OK");
         }
     }
+
+
+    // Saves the user's rating and review for a book.
+    private async void OnSaveReviewClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button button &&
+            button.CommandParameter is Book selectedBook)
+        {
+            // Validate the rating if one has been entered.
+            if (selectedBook.Rating.HasValue &&
+                (selectedBook.Rating.Value < 1 ||
+                 selectedBook.Rating.Value > 5))
+            {
+                await DisplayAlertAsync(
+                    "Invalid Rating",
+                    "Please enter a rating between 1 and 5.",
+                    "OK");
+
+                return;
+            }
+
+            // Save the rating and review to JSON.
+            await App.SaveCurrentDataAsync();
+
+            // Refresh the library display.
+            LibraryBookCollection.ItemsSource = null;
+            LibraryBookCollection.ItemsSource = App.CurrentData.Library;
+
+            // Confirm that the information was saved.
+            await DisplayAlertAsync(
+                "Review Saved",
+                $"Your rating and review for {selectedBook.Title} have been saved.",
+                "OK");
+        }
+    }
+
 }
+
+
+
+
+
 
