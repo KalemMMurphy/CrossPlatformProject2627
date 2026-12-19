@@ -1,40 +1,46 @@
-<?xml version = "1.0" encoding = "UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 
 <ContentPage
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ReadingTracker.Views"
     x:Class="ReadingTracker.Views.LibraryPage"
-    Title ="My Personal Library">
+    Title="My Personal Library">
 
-    <Grid Padding="20"
-            RowDefinitions="Auto,Auto, *"
-          RowSpacing="15">
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="15">
 
-        <!-- HEADING-->
-        <Label Text="My Personal Library"
-                FontSize="24"
-                FontAttributes="Bold"
-               HorizontalOptions="Center"
-                Grid.Row="0"/>
-        <!--SHOW NUM OF BOOKS SAVED-->
+        <!-- Heading -->
         <Label
-       x:Name="BookCountLabel"
-    Grid.Row="1"
-    Text="0 books saved"
-    TextColor="Gray"
-    HorizontalOptions="Center" />
+            Text="My Personal Library"
+            FontSize="24"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            Grid.Row="0" />
 
-        <!-- DISPLAYS SAVED BOOKS -->
+        <!-- Shows the number of books saved -->
+        <Label
+            x:Name="BookCountLabel"
+            Grid.Row="1"
+            Text="0 books saved"
+            TextColor="Gray"
+            HorizontalOptions="Center" />
+
+        <!-- Displays the saved books -->
         <CollectionView
-                Grid.Row="2"
-                x:Name="LibraryBookCollection"
-                SelectionMode="None">
+            Grid.Row="2"
+            x:Name="LibraryBookCollection"
+            SelectionMode="None">
 
+            <!-- Message shown when the library is empty -->
             <CollectionView.EmptyView>
                 <VerticalStackLayout
                     HorizontalOptions="Center"
                     VerticalOptions="Center"
                     Spacing="10">
+
                     <Label
                         Text="Your library is empty"
                         FontSize="18"
@@ -46,9 +52,11 @@
                         FontSize="14"
                         HorizontalOptions="Center"
                         TextColor="Gray" />
+
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
 
+            <!-- Layout for each book card -->
             <CollectionView.ItemTemplate>
                 <DataTemplate>
 
@@ -57,33 +65,95 @@
                         Margin="0,5"
                         Stroke="#DDDDDD"
                         StrokeShape="RoundRectangle 10">
-                        <Grid ColumnDefinitions="90,*"
-                              ColumnSpacing="15">
+
+                        <Grid
+                            ColumnDefinitions="90,*"
+                            ColumnSpacing="15">
+
+                            <!-- Book cover -->
                             <Image
                                 Grid.Column="0"
                                 Source="{Binding CoverUrl}"
                                 Aspect="AspectFit"
                                 HeightRequest="120"
                                 WidthRequest="80" />
+
+                            <!-- Book details and reading controls -->
                             <VerticalStackLayout
                                 Grid.Column="1"
-                                Spacing="5">
+                                Spacing="8">
+
+                                <!-- Book title -->
                                 <Label
                                     Text="{Binding Title}"
                                     FontSize="16"
                                     FontAttributes="Bold" />
+
+                                <!-- Book author -->
                                 <Label
                                     Text="{Binding Author}"
                                     FontSize="14"
                                     TextColor="Gray" />
-                            </VerticalStackLayout>
-                        </Grid>
-                    </Border>
-                </DataTemplate>
 
+                                <!-- Reading status -->
+
+                                <Picker
+                                Title="Reading Status"
+                                SelectedItem="{Binding ReadingStatus, Mode=TwoWay}"
+                                ItemsSource="{x:Static views:LibraryPage.StatusOptions}" />     
+                                <!-- Current reading page -->
+                                <Entry
+                                    Placeholder="Current page"
+                                    Keyboard="Numeric"
+                                    Text="{Binding CurrentPage, Mode=TwoWay}" />
+
+                                <!-- Total number of pages -->
+                                <Entry
+                                    Placeholder="Total pages"
+                                    Keyboard="Numeric"
+                                    Text="{Binding TotalPages, Mode=TwoWay}" />
+
+                                <!-- Save reading progress -->
+                                <Button
+                                    Text="Save Progress"
+                                    Clicked="OnSaveProgressClicked"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="8" />
+
+
+                                <!-- Displays the reading progress percentage -->
+                                <Label
+                                Text="{Binding ReadingProgress, StringFormat='Reading Progress: {0:F0}%'}"
+                                FontSize="13"
+                                FontAttributes="Bold" />
+
+                                    <!-- Visual progress bar -->
+                                <ProgressBar
+                                Progress="{Binding ReadingProgress, Converter={StaticResource PercentageToProgressConverter}}"
+                                ProgressColor="#2563EB"
+                                BackgroundColor="#DDDDDD"
+                                HeightRequest="10" />           
+
+                                <!-- Displays the current and total pages -->
+                                <Label
+                                Text="{Binding CurrentPage, StringFormat='Pages read: {0}'}"
+                                FontSize="13"
+                                TextColor="Gray" />     
+
+
+                            </VerticalStackLayout>
+
+                        </Grid>
+
+                    </Border>
+
+                </DataTemplate>
             </CollectionView.ItemTemplate>
+
         </CollectionView>
+
     </Grid>
+
 </ContentPage>
-             
-            

@@ -16,6 +16,10 @@ public class  Book
     public string ReadingStatus { get; set; } = "Want to Read";
     public int CurrentPage { get; set; } 
     public int? TotalPages { get; set; }
+    public double ReadingProgress =>
+        TotalPages.HasValue && TotalPages.Value > 0
+            ? (double)CurrentPage / TotalPages.Value * 100
+            : 0;
     public double? Rating { get; set; }
     public string Review { get; set; } = string.Empty;
     public DateTime? DateCompleted { get; set; }
