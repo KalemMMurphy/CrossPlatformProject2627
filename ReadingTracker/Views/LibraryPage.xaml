@@ -4,8 +4,17 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:ReadingTracker.Views"
+    xmlns:converters="clr-namespace:ReadingTracker.Converters"
     x:Class="ReadingTracker.Views.LibraryPage"
     Title="My Personal Library">
+
+    <!-- Registers the reading progress converter -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:PercentageToProgressConverter
+                x:Key="PercentageToProgressConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
 
     <Grid
         Padding="20"
@@ -96,11 +105,11 @@
                                     TextColor="Gray" />
 
                                 <!-- Reading status -->
-
                                 <Picker
-                                Title="Reading Status"
-                                SelectedItem="{Binding ReadingStatus, Mode=TwoWay}"
-                                ItemsSource="{x:Static views:LibraryPage.StatusOptions}" />     
+                                    Title="Reading Status"
+                                    SelectedItem="{Binding ReadingStatus, Mode=TwoWay}"
+                                    ItemsSource="{x:Static views:LibraryPage.StatusOptions}" />
+
                                 <!-- Current reading page -->
                                 <Entry
                                     Placeholder="Current page"
@@ -122,26 +131,24 @@
                                     TextColor="White"
                                     CornerRadius="8" />
 
-
                                 <!-- Displays the reading progress percentage -->
                                 <Label
-                                Text="{Binding ReadingProgress, StringFormat='Reading Progress: {0:F0}%'}"
-                                FontSize="13"
-                                FontAttributes="Bold" />
+                                    Text="{Binding ReadingProgress, StringFormat='Reading Progress: {0:F0}%'}"
+                                    FontSize="13"
+                                    FontAttributes="Bold" />
 
-                                    <!-- Visual progress bar -->
+                                <!-- Visual progress bar -->
                                 <ProgressBar
-                                Progress="{Binding ReadingProgress, Converter={StaticResource PercentageToProgressConverter}}"
-                                ProgressColor="#2563EB"
-                                BackgroundColor="#DDDDDD"
-                                HeightRequest="10" />           
+                                    Progress="{Binding ReadingProgress, Converter={StaticResource PercentageToProgressConverter}}"
+                                    ProgressColor="#2563EB"
+                                    BackgroundColor="#DDDDDD"
+                                    HeightRequest="10" />
 
-                                <!-- Displays the current and total pages -->
+                                <!-- Displays the current page -->
                                 <Label
-                                Text="{Binding CurrentPage, StringFormat='Pages read: {0}'}"
-                                FontSize="13"
-                                TextColor="Gray" />     
-
+                                    Text="{Binding CurrentPage, StringFormat='Pages read: {0}'}"
+                                    FontSize="13"
+                                    TextColor="Gray" />
 
                             </VerticalStackLayout>
 

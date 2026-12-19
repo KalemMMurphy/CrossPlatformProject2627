@@ -75,6 +75,11 @@ public partial class LibraryPage : ContentPage
             }
 
             await App.SaveCurrentDataAsync();
+            
+            
+            // Refresh the library so calculated progress bindings update.
+            LibraryBookCollection.ItemsSource = null;
+            LibraryBookCollection.ItemsSource = App.CurrentData.Library;
 
             await DisplayAlertAsync(
                 "Progress Saved",
