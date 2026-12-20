@@ -123,6 +123,71 @@ public partial class LibraryPage : ContentPage
         }
     }
 
+    // Searches the library when the user types.
+    private void OnLibrarySearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        ApplyLibraryFilters();
+    }
+
+    // Applies the selected status filter and sort order.
+    private void OnLibraryFilterChanged(object? sender, EventArgs e)
+    {
+        ApplyLibraryFilters();
+    }
+
+    // Filters and sorts the books displayed in the library.
+    private void ApplyLibraryFilters()
+    {
+        List<Book> books = App.CurrentData.Library.ToList();
+
+        // Search by title or author.
+        string searchText = LibrarySearchBar.Text?.Trim() ?? string.Empty;
+
+        if (!string.IsNullOrWhiteSpace(searchText))
+        {
+            books = books.Where(book =>
+                book.Title.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                book.Author.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+
+        // Filter by reading status.
+        if (LibraryStatusFilter.SelectedIndex > 0)
+        {
+            string selectedStatus = LibraryStatusFilter.SelectedItem?.ToString() ?? string.Empty;
+
+            books = books
+                .Where(book => book.ReadingStatus == selectedStatus)
+                .ToList();
+        }
+
+        // Sort the displayed books.
+        switch (LibrarySortPicker.SelectedIndex)
+        {
+            case 0:
+                books = books.OrderBy(book => book.Title).ToList();
+                break;
+
+            case 1:
+                books = books.OrderBy(book => book.Author).ToList();
+                break;
+
+            case 2:
+                books = books
+                    .OrderByDescending(book => book.Rating ?? 0)
+                    .ToList();
+                break;
+        }
+
+        // Refresh the displayed collection.
+        LibraryBookCollection.ItemsSource = books;
+
+        // Update the book count.
+        BookCountLabel.Text = books.Count == 1
+            ? "1 book displayed"
+            : $"{books.Count} books displayed";
+    }
+
 }
 
 
