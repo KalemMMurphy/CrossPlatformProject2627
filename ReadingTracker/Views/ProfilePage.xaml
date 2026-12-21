@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="ReadingTracker.Views.ProfilePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Profile">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="20"
+            HorizontalOptions="Center">
+
+            <Label
+                Text="My Reading Profile"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Choose a personal picture for your Reading Tracker."
+                FontSize="16"
+                HorizontalTextAlignment="Center" />
+
+            <Border
+                WidthRequest="200"
+                HeightRequest="200"
+                Stroke="#808080"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 100"
+                HorizontalOptions="Center">
+
+                <Image
+                    x:Name="ProfileImage"
+                    Source="dotnet_bot.png"
+                    Aspect="AspectFill" />
+
+            </Border>
+
+            <Button
+                Text="Choose Profile Picture"
+                Clicked="OnChoosePictureClicked"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="No personal picture selected yet."
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

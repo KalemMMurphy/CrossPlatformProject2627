@@ -20,8 +20,21 @@
             ContentTemplate="{DataTemplate views:LibraryPage}"
             Route="LibraryPage" />
 
+        <!-- Tab for reading goals and statistics -->
+        <ShellContent
+            Title="Statistics"
+            ContentTemplate="{DataTemplate views:StatisticsPage}"
+            Route="StatisticsPage" />
+        
+        <!-- Tab for viewing the user's profile -->
+        <ShellContent
+            Title="Profile"
+            ContentTemplate="{DataTemplate views:ProfilePage}"
+            Route="ProfilePage" />
+
     </TabBar>
 
 </Shell>
+
 
 

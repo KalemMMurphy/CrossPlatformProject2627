@@ -37,6 +37,8 @@ public partial class LibraryPage : ContentPage
     }
 
     // Saves the reading progress entered for a book.
+
+    // Saves the reading progress entered for a book.
     private async void OnSaveProgressClicked(object? sender, EventArgs e)
     {
         if (sender is Button button &&
@@ -74,8 +76,25 @@ public partial class LibraryPage : ContentPage
                 return;
             }
 
-            await App.SaveCurrentDataAsync();
+            // Record the completion date when the book is marked Completed.
+            if (selectedBook.ReadingStatus == "Completed")
+            {
+                selectedBook.DateCompleted ??= DateTime.Now;
 
+                // Set the current page to the final page if known.
+                if (selectedBook.TotalPages.HasValue)
+                {
+                    selectedBook.CurrentPage = selectedBook.TotalPages.Value;
+                }
+            }
+            else
+            {
+                // Remove the completion date if the status changes.
+                selectedBook.DateCompleted = null;
+            }
+
+            // Save the updated reading progress and completion date.
+            await App.SaveCurrentDataAsync();
 
             // Refresh the library so calculated progress bindings update.
             LibraryBookCollection.ItemsSource = null;
