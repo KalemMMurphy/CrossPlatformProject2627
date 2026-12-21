@@ -12,14 +12,36 @@ public partial class LibraryPage : ContentPage
         "Currently Reading",
         "Completed"
     };
-
-    public LibraryPage()
+    
+      public LibraryPage()
     {
         InitializeComponent();
-
-        // Load the user's saved books when the page is created.
+        LoadLibrarySortPreference();
         LoadLibrary();
     }
+
+    // Load the sorting preference saved in Settings.
+    private void LoadLibrarySortPreference()
+    {
+        LibrarySortPicker.SelectedIndex =
+            App.CurrentData.LibrarySortPreference switch
+            {
+                "Title A-Z" => 0,
+                "Author A-Z" => 1,
+                "Highest Rating" => 2,
+                _ => 0
+            };
+    }
+
+    // Refresh the sorting preference whenever the Library page appears.
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+
+        LoadLibrarySortPreference();
+        ApplyLibraryFilters();
+    }
+    
 
     // Displays the books stored in the personal library.
     private void LoadLibrary()

@@ -19,4 +19,14 @@ public class AppData
 
     // Saved profile picture path.
     public string ProfilePicturePath { get; set; } = string.Empty;
+
+    // App theme preference.
+    public string Theme { get; set; } = "Light";
+
+    // Preferred library sorting option.
+    public string LibrarySortPreference { get; set; } = "Title A-Z";
+
+    // Default status for newly added books.
+    public string DefaultReadingStatus { get; set; } = "Want to Read";
 }
+

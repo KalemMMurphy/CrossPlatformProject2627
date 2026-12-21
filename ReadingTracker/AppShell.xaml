@@ -31,6 +31,11 @@
             Title="Profile"
             ContentTemplate="{DataTemplate views:ProfilePage}"
             Route="ProfilePage" />
+           <!-- Tab for viewing settings -->
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate views:SettingsPage}"
+            Route="SettingsPage" />
 
     </TabBar>
 

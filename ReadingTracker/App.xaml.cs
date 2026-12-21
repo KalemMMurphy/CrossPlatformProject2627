@@ -45,7 +45,15 @@ public partial class App : Application
     {
         // Load the user's saved data from the JSON file.
         CurrentData = await _fileStorageService.LoadDataAsync();
-
+        // Restore the saved application theme.
+        // Apply the selected theme throughout the application.
+        Application.Current!.UserAppTheme =
+            App.CurrentData.Theme switch
+            {
+                "Dark" => AppTheme.Dark,
+                "Light" => AppTheme.Light,
+                _ => AppTheme.Unspecified
+            };
         // Display the main application shell once loading is complete.
         window.Page = new AppShell();
     }

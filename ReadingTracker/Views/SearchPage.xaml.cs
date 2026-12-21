@@ -81,6 +81,10 @@ public partial class SearchPage : ContentPage
                 return;
             }
 
+         
+            // Apply the user's saved default reading status.
+            selectedBook.ReadingStatus = App.CurrentData.DefaultReadingStatus;
+
             // Add the selected book to the personal library.
             App.CurrentData.Library.Add(selectedBook);
 

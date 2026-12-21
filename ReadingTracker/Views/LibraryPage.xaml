@@ -83,6 +83,8 @@
         <CollectionView
             Grid.Row="4"
             x:Name="LibraryBookCollection"
+            VerticalScrollBarVisibility="Always"
+            HorizontalScrollBarVisibility="Never"
             SelectionMode="None">
 
             <!-- Message shown when the library is empty -->

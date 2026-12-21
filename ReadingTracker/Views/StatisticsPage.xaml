@@ -3,7 +3,8 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="ReadingTracker.Views.StatisticsPage"
-    Title="Reading Statistics">
+    Title="Reading Statistics"
+    BackgroundColor="{AppThemeBinding Light='White', Dark='#121212'}">
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="20">
@@ -12,99 +13,161 @@
                 Text="Reading Statistics"
                 FontSize="28"
                 FontAttributes="Bold"
-                HorizontalOptions="Center" />
+                HorizontalOptions="Center"
+                TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
             <Label
                 Text="Your reading achievements this year"
                 FontSize="16"
-                HorizontalOptions="Center" />
+                HorizontalOptions="Center"
+                TextColor="{AppThemeBinding Light='#444444', Dark='#CCCCCC'}" />
 
             <!-- Books completed this year -->
-            <Frame Padding="15" CornerRadius="12">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Books Completed This Year"
-                           FontAttributes="Bold"
-                           FontSize="18" />
+            <Border
+                Padding="15"
+                Stroke="{AppThemeBinding Light='#DDDDDD', Dark='#444444'}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light='#F2F2F2', Dark='#252525'}"
+                StrokeShape="RoundRectangle 12">
 
-                    <Label x:Name="CompletedBooksLabel"
-                           FontSize="32"
-                           HorizontalOptions="Center" />
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="Books Completed This Year"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+                    <Label
+                        x:Name="CompletedBooksLabel"
+                        FontSize="32"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Annual reading challenge -->
-            <Frame Padding="15" CornerRadius="12">
+            <Border
+                Padding="15"
+                Stroke="{AppThemeBinding Light='#DDDDDD', Dark='#444444'}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light='#F2F2F2', Dark='#252525'}"
+                StrokeShape="RoundRectangle 12">
+
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Annual Reading Challenge"
-                           FontAttributes="Bold"
-                           FontSize="18" />
+                    <Label
+                        Text="Annual Reading Challenge"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
-                    <Label x:Name="GoalProgressLabel"
-                           FontSize="16" />
+                    <Label
+                        x:Name="GoalProgressLabel"
+                        FontSize="16"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
-                    <ProgressBar x:Name="GoalProgressBar"
-                                 Progress="0"
-                                 HeightRequest="15" />
+                    <ProgressBar
+                        x:Name="GoalProgressBar"
+                        Progress="0"
+                        HeightRequest="15" />
 
-                    <Label x:Name="GoalPercentageLabel"
-                           HorizontalOptions="Center" />
+                    <Label
+                        x:Name="GoalPercentageLabel"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
                     <HorizontalStackLayout Spacing="10">
-                        <Label Text="Set Annual Goal:"
-                               VerticalOptions="Center" />
+                        <Label
+                            Text="Set Annual Goal:"
+                            VerticalOptions="Center"
+                            TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
-                        <Entry x:Name="AnnualGoalEntry"
-                               Keyboard="Numeric"
-                               WidthRequest="100"
-                               HorizontalOptions="FillAndExpand" />
+                        <Entry
+                            x:Name="AnnualGoalEntry"
+                            Keyboard="Numeric"
+                            WidthRequest="100"
+                            HorizontalOptions="Fill"
+                            TextColor="{AppThemeBinding Light='Black', Dark='White'}"
+                            BackgroundColor="{AppThemeBinding Light='White', Dark='#333333'}"
+                            PlaceholderColor="{AppThemeBinding Light='#777777', Dark='#BBBBBB'}" />
 
-                        <Button Text="Save"
-                                Clicked="OnSaveGoalClicked" />
+                        <Button
+                            Text="Save"
+                            Clicked="OnSaveGoalClicked" />
                     </HorizontalStackLayout>
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Average rating -->
-            <Frame Padding="15" CornerRadius="12">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Average Book Rating"
-                           FontAttributes="Bold"
-                           FontSize="18" />
+            <Border
+                Padding="15"
+                Stroke="{AppThemeBinding Light='#DDDDDD', Dark='#444444'}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light='#F2F2F2', Dark='#252525'}"
+                StrokeShape="RoundRectangle 12">
 
-                    <Label x:Name="AverageRatingLabel"
-                           FontSize="28"
-                           HorizontalOptions="Center" />
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="Average Book Rating"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+                    <Label
+                        x:Name="AverageRatingLabel"
+                        FontSize="28"
+                        HorizontalOptions="Center"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Monthly reading statistics -->
-            <Frame Padding="15" CornerRadius="12">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="Monthly Completed Books"
-                           FontAttributes="Bold"
-                           FontSize="18" />
+            <Border
+                Padding="15"
+                Stroke="{AppThemeBinding Light='#DDDDDD', Dark='#444444'}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light='#F2F2F2', Dark='#252525'}"
+                StrokeShape="RoundRectangle 12">
 
-                    <VerticalStackLayout x:Name="MonthlyStatisticsLayout"
-                                         Spacing="5" />
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        Text="Monthly Completed Books"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
+
+                    <VerticalStackLayout
+                        x:Name="MonthlyStatisticsLayout"
+                        Spacing="5" />
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
             <!-- Authors -->
-            <Frame Padding="15" CornerRadius="12">
+            <Border
+                Padding="15"
+                Stroke="{AppThemeBinding Light='#DDDDDD', Dark='#444444'}"
+                StrokeThickness="1"
+                BackgroundColor="{AppThemeBinding Light='#F2F2F2', Dark='#252525'}"
+                StrokeShape="RoundRectangle 12">
+
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Books Completed by Author"
-                           FontAttributes="Bold"
-                           FontSize="18" />
+                    <Label
+                        Text="Books Completed by Author"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="{AppThemeBinding Light='Black', Dark='White'}" />
 
-                    <VerticalStackLayout x:Name="AuthorStatisticsLayout"
-                                         Spacing="5" />
+                    <VerticalStackLayout
+                        x:Name="AuthorStatisticsLayout"
+                        Spacing="5" />
                 </VerticalStackLayout>
-            </Frame>
+            </Border>
 
-            <Button Text="Refresh Statistics"
-                    Clicked="OnRefreshClicked" />
+            <Button
+                Text="Refresh Statistics"
+                Clicked="OnRefreshClicked" />
 
         </VerticalStackLayout>
     </ScrollView>
 
 </ContentPage>
+
