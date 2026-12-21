@@ -6,46 +6,57 @@ namespace ReadingTracker.Views;
 
 public partial class SearchPage : ContentPage
 {
-	private readonly OpenLibraryService _openLibraryService;
+    private readonly OpenLibraryService _openLibraryService;
 
-	public SearchPage()
-	{
-		InitializeComponent();
+    public SearchPage()
+    {
+        InitializeComponent();
 
-		_openLibraryService = new OpenLibraryService();
-	}
+        _openLibraryService = new OpenLibraryService();
+    }
 
-	private async void OnSearchButtonPressed(object? sender, EventArgs e)
-	{
-		string searchTerm = BookSearchBar.Text?.Trim() ?? string.Empty;
+    // Runs when the user presses the search button.
+    private async void OnSearchButtonPressed(object? sender, EventArgs e)
+    {
+        string searchTerm = BookSearchBar.Text?.Trim() ?? string.Empty;
 
-		if (string.IsNullOrWhiteSpace(searchTerm))
-		{
-			MessageLabel.Text = "Please enter a book title or author.";
-			return;
-		}
+        if (string.IsNullOrWhiteSpace(searchTerm))
+        {
+            MessageLabel.Text = "Please enter a book title or author.";
+            SearchResults.ItemsSource = null;
+            return;
+        }
 
-		LoadingIndicator.IsVisible = true;
-		LoadingIndicator.IsRunning = true;
-		MessageLabel.Text = "Searching...";
-		SearchResults.ItemsSource = null;
+        LoadingIndicator.IsVisible = true;
+        LoadingIndicator.IsRunning = true;
+        MessageLabel.Text = "Searching...";
+        SearchResults.ItemsSource = null;
 
-		try
-		{
-			var books = await _openLibraryService.SearchBooksAsync(searchTerm);
+        try
+        {
+            // Search Open Library and get both the books and a status message.
+            OpenLibraryService.SearchResult result =
+                await _openLibraryService.SearchBooksWithStatusAsync(searchTerm);
 
-			SearchResults.ItemsSource = books;
+            // Display the returned books.
+            SearchResults.ItemsSource = result.Books;
 
-			MessageLabel.Text = books.Count == 0
-				? "No books found. Try another search."
-				: $"Found {books.Count} books.";
-		}
-		finally
-		{
-			LoadingIndicator.IsRunning = false;
-			LoadingIndicator.IsVisible = false;
-		}
-	}
+            // Display the service's message, including cache or error information.
+            MessageLabel.Text = result.Message;
+        }
+        catch (Exception)
+        {
+            // Handle unexpected errors without crashing the page.
+            MessageLabel.Text =
+                "Something went wrong while searching. Please try again.";
+        }
+        finally
+        {
+            // Always stop the loading indicator when searching finishes.
+            LoadingIndicator.IsRunning = false;
+            LoadingIndicator.IsVisible = false;
+        }
+    }
 
     // Runs when the user clicks the Add to My Library button.
     private async void OnAddBookClicked(object? sender, EventArgs e)
@@ -84,5 +95,5 @@ public partial class SearchPage : ContentPage
             );
         }
     }
-
 }
+
