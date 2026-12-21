@@ -58,7 +58,6 @@ public partial class LibraryPage : ContentPage
             : $"{books.Count} books saved";
     }
 
-    // Saves the reading progress entered for a book.
 
     // Saves the reading progress entered for a book.
     private async void OnSaveProgressClicked(object? sender, EventArgs e)

@@ -10,19 +10,44 @@ public partial class ProfilePage : ContentPage
     public ProfilePage()
     {
         InitializeComponent();
-
         _profilePictureService = new ProfilePictureService();
 
-        // Restore the saved profile picture when the page opens.
         string savedPath = App.CurrentData.ProfilePicturePath;
 
-        if (!string.IsNullOrWhiteSpace(savedPath) &&
-            File.Exists(savedPath))
+        // Restore the saved picture without displaying an old status message.
+        if (!string.IsNullOrWhiteSpace(savedPath) && File.Exists(savedPath))
         {
             ProfileImage.Source = ImageSource.FromFile(savedPath);
-            StatusLabel.Text = "Your profile picture is saved.";
         }
+
+        // Reset the message whenever the page is opened.
+        StatusLabel.Text = "Choose or update your profile picture.";
     }
+
+    private async void OnRemovePictureClicked(object? sender, EventArgs e)
+    {
+        bool confirm = await DisplayAlertAsync(
+            "Remove Profile Picture",
+            "Are you sure you want to remove your personal profile picture?",
+            "Yes",
+            "No"
+        );
+
+        if (!confirm)
+            return;
+
+        // Clear the saved picture path.
+        App.CurrentData.ProfilePicturePath = string.Empty;
+
+        // Restore the default application image.
+        ProfileImage.Source = "dotnet_bot.png";
+
+        // Save the updated profile information.
+        await App.SaveCurrentDataAsync();
+
+        StatusLabel.Text = "Your personal profile picture has been removed.";
+    }
+    
 
     private async void OnChoosePictureClicked(
         object? sender,

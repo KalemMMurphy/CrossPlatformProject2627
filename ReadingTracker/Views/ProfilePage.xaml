@@ -42,6 +42,13 @@
                 Clicked="OnChoosePictureClicked"
                 HorizontalOptions="Center" />
 
+            <Button
+                Text="Remove Profile Picture"
+                Clicked="OnRemovePictureClicked"
+                BackgroundColor="#B00020"
+                TextColor="White"
+                HorizontalOptions="Center" />
+
             <Label
                 x:Name="StatusLabel"
                 Text="No personal picture selected yet."
