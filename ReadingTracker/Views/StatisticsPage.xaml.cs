@@ -22,6 +22,18 @@ public partial class StatisticsPage : ContentPage
         ReadingStatistics statistics =
             _statisticsService.CalculateStatistics();
 
+        // Calculate the user's reading streak.
+        ReadingStreakService streakService = new ReadingStreakService();
+        ReadingStreak streak = streakService.CalculateStreak();
+
+        // Display the streak information.
+        CurrentStreakLabel.Text = $"{streak.CurrentStreak} days";
+        LongestStreakLabel.Text = $"{streak.LongestStreak} days";
+
+        LastReadingDateLabel.Text = streak.LastReadingDate.HasValue
+            ? $"Last completion: {streak.LastReadingDate.Value:dd MMMM yyyy}"
+            : "Last completion: No books completed yet";
+
         CompletedBooksLabel.Text =
             statistics.TotalBooksCompleted.ToString();
 
