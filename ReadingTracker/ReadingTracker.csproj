@@ -71,6 +71,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Compile Update="Views\ReadingHistoryPage.xaml.cs">
+	    <DependentUpon>ReadingHistoryPage.xaml</DependentUpon>
+	  </Compile>
 	  <Compile Update="Views\StatisticsPage.xaml.cs">
 	    <DependentUpon>StatisticsPage.xaml</DependentUpon>
 	  </Compile>
@@ -78,6 +81,9 @@
 
 	<ItemGroup>
 	  <MauiXaml Update="Views\LibraryPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="Views\ReadingHistoryPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	  <MauiXaml Update="Views\ProfilePage.xaml">

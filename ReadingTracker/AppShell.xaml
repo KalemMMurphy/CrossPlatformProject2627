@@ -37,6 +37,12 @@
             ContentTemplate="{DataTemplate views:SettingsPage}"
             Route="SettingsPage" />
 
+
+        <!-- Tab for viewing reading history -->
+        <ShellContent Title="Reading History"
+              ContentTemplate="{DataTemplate views:ReadingHistoryPage}"
+              Route="ReadingHistoryPage" />
+
     </TabBar>
 
 </Shell>
