@@ -25,6 +25,7 @@ public class FileStorageService
             FileSystem.AppDataDirectory,
             "readingtracker.json"
         );
+       
     }
 
     // Loads the saved application data from the JSON file.
