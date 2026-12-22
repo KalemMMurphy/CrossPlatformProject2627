@@ -19,7 +19,7 @@
     <!-- Main page layout -->
     <Grid
         Padding="20"
-        RowDefinitions="Auto,Auto,Auto,Auto,*"
+        RowDefinitions="Auto,Auto,Auto,Auto,Auto,*"
         RowSpacing="10">
 
         <!-- Heading -->
@@ -38,16 +38,23 @@
             TextColor="Gray"
             HorizontalOptions="Center" />
 
+        <!-- Export personal library to CSV -->
+        <Button
+        Grid.Row="2"
+        Text="Export Library to CSV"
+        Clicked="OnExportLibraryClicked"
+        HorizontalOptions="Fill" />
+
         <!-- Search books by title or author -->
         <SearchBar
-            Grid.Row="2"
+            Grid.Row="3"
             x:Name="LibrarySearchBar"
             Placeholder="Search by title or author..."
             TextChanged="OnLibrarySearchTextChanged" />
 
         <!-- Filter and sort controls -->
         <VerticalStackLayout
-            Grid.Row="3"
+            Grid.Row="4"
             Spacing="5">
 
             <!-- Filter books by reading status -->
@@ -81,7 +88,7 @@
 
         <!-- Displays the saved books -->
         <CollectionView
-            Grid.Row="4"
+            Grid.Row="5"
             x:Name="LibraryBookCollection"
             VerticalScrollBarVisibility="Always"
             HorizontalScrollBarVisibility="Never"

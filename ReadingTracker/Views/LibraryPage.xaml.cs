@@ -1,6 +1,6 @@
 ﻿
 using ReadingTracker.Models;
-
+using ReadingTracker.Services;
 namespace ReadingTracker.Views;
 
 public partial class LibraryPage : ContentPage
@@ -227,6 +227,43 @@ public partial class LibraryPage : ContentPage
             ? "1 book displayed"
             : $"{books.Count} books displayed";
     }
+
+    private async void OnExportLibraryClicked(object? sender, EventArgs e)
+    {
+        if (App.CurrentData.Library.Count == 0)
+        {
+            await DisplayAlertAsync(
+                "Empty Library",
+                "Add some books before exporting your library.",
+                "OK");
+
+            return;
+        }
+
+        try
+        {
+            LibraryExportService exportService = new LibraryExportService();
+
+            string filePath = await exportService.ExportLibraryAsync();
+
+            await Share.Default.RequestAsync(new ShareFileRequest
+            {
+                Title = "Export Reading Tracker Library",
+                File = new ShareFile(filePath)
+            });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                $"Library export error: {ex.Message}");
+
+            await DisplayAlertAsync(
+                "Export Failed",
+                "Unable to export your library. Please try again.",
+                "OK");
+        }
+    }
+
 
 }
 
